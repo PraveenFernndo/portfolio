@@ -602,7 +602,7 @@ function App() {
               </div>
 
               {/* Download overlay */}
-              <a href="./public/cv/cv.pdf" download className="cvp-download-overlay">
+              <a href="/cv/cv.pdf" download className="cvp-download-overlay">
                 <span className="cvp-dl-icon">⬇</span>
                 <span>Download Full CV</span>
               </a>
