@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BreakDown — Roadside Mechanic Finder</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --c-1: #fb923c;
+      --c-2: #f97316;
+      --c-3: #ea580c;
+      --ink-strong: #f1f5f9;
+      --ink-soft: #cbd5e1;
+      --glow: rgba(251, 146, 60, 0.22);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+      color: var(--ink-strong);
+      line-height: 1.6;
+    }
+
+    .project-page {
+      position: relative;
+      width: 100%;
+      margin: 0;
+      padding-top: 68px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(251, 146, 60, 0.18), transparent 20%),
+        linear-gradient(160deg, rgba(9, 17, 32, 0.98), rgba(5, 10, 20, 0.98));
+    }
+
+    /* ── Nav ── */
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; z-index: 60; height: 5px;
+      background: linear-gradient(90deg, var(--c-1), var(--c-2), var(--c-3));
+      transition: width 0.12s linear;
+    }
+
+    .top-nav {
+      position: fixed; top: 5px; left: 0; right: 0; z-index: 40;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      padding: 0.85rem 2rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-back {
+      color: var(--ink-soft); text-decoration: none; font-size: 0.88rem; font-weight: 600;
+      padding: 0.45rem 0.8rem; border-radius: 999px; transition: all 0.25s ease;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .nav-back:hover { color: var(--ink-strong); background: rgba(251, 146, 60, 0.85); }
+    .nav-title { flex: 1; text-align: center; font-size: 0.88rem; font-weight: 600; color: var(--ink-soft); }
+    .nav-spacer { width: 60px; }
+
+    /* ── Hero ── */
+    .project-hero {
+      width: min(1260px, 100%); margin: 0 auto; padding: 4.3rem 2rem;
+      min-height: 72vh; display: flex; flex-direction: column; justify-content: center;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .project-hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4rem);
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--c-1), #fdba74);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    .tagline { font-size: 1.15rem; color: var(--ink-soft); margin-bottom: 1rem; }
+
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+    .hero-pill {
+      display: inline-block; padding: 0.38rem 1rem;
+      background: rgba(251, 146, 60, 0.1); border: 1px solid rgba(251, 146, 60, 0.32);
+      border-radius: 999px; color: var(--c-1); font-size: 0.8rem; font-weight: 600;
+    }
+    .hero-pill.urgent { background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.3); color: #fca5a5; }
+
+    /* ── Sections ── */
+    .section {
+      width: min(1260px, 100%); margin: 0 auto; padding: 3.5rem 2rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .section h2 { font-size: 2rem; margin-bottom: 1.4rem; color: var(--ink-strong); }
+    .section p { color: var(--ink-soft); margin-bottom: 1.4rem; line-height: 1.8; }
+
+    /* ── Role cards ── */
+    .role-flow {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.3rem; margin-top: 1.5rem;
+    }
+    .role-card {
+      padding: 1.6rem; border-radius: 14px; text-align: center;
+      border: 1px solid rgba(251, 146, 60, 0.22);
+      background: rgba(120, 53, 15, 0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .role-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(251,146,60,0.15); }
+    .role-icon { font-size: 2.2rem; margin-bottom: 0.7rem; }
+    .role-card h3 { font-size: 1rem; font-weight: 700; color: var(--c-1); margin-bottom: 0.45rem; }
+    .role-card p { font-size: 0.85rem; color: var(--ink-soft); margin: 0; }
+
+    /* ── Screen showcase ── */
+    .screens-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2rem; margin-top: 2rem;
+    }
+    .screen-item { display: flex; flex-direction: column; align-items: center; }
+    .screen-item img {
+      width: 100%; max-width: 280px;
+      border-radius: 24px;
+      border: 2px solid rgba(251, 146, 60, 0.25);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(251,146,60,0.1);
+      margin-bottom: 1.1rem;
+      object-fit: cover;
+    }
+    .screen-label { font-weight: 700; color: var(--c-1); font-size: 0.95rem; margin-bottom: 0.3rem; text-align: center; }
+    .screen-desc { font-size: 0.84rem; color: var(--ink-soft); text-align: center; line-height: 1.5; }
+
+    /* ── Feature grid ── */
+    .feature-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.4rem; margin-top: 1.4rem;
+    }
+    .feature-card {
+      padding: 1.7rem; border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(148, 163, 184, 0.05);
+      transition: all 0.3s ease;
+    }
+    .feature-card:hover { border-color: rgba(251, 146, 60, 0.4); background: rgba(251, 146, 60, 0.07); }
+    .feature-card h3 { font-size: 1.05rem; margin-bottom: 0.7rem; color: var(--c-1); }
+
+    /* ── Flow steps ── */
+    .flow-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem; }
+    .flow-col { padding: 1.6rem; border-radius: 14px; border: 1px solid rgba(251,146,60,0.2); background: rgba(120,53,15,0.07); }
+    .flow-col h3 { font-size: 1rem; font-weight: 700; color: #fdba74; margin-bottom: 1rem; }
+    .flow-steps { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .flow-steps li { display: flex; align-items: flex-start; gap: 0.8rem; font-size: 0.9rem; color: var(--ink-soft); }
+    .step-num {
+      flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%;
+      background: rgba(251,146,60,0.2); border: 1px solid rgba(251,146,60,0.45);
+      color: var(--c-1); font-size: 0.72rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ── Auth mockup ── */
+    .auth-preview {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.4rem; margin-top: 1.5rem;
+    }
+    .auth-card {
+      padding: 1.8rem; border-radius: 14px;
+      border: 1px solid rgba(251,146,60,0.22); background: rgba(8,20,40,0.7);
+    }
+    .auth-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--c-1); margin-bottom: 1.1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .auth-field {
+      height: 36px; border-radius: 8px; margin-bottom: 0.7rem;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(148,163,184,0.2);
+      display: flex; align-items: center; padding: 0 0.9rem;
+      font-size: 0.8rem; color: rgba(148,163,184,0.65);
+    }
+    .auth-btn {
+      width: 100%; height: 38px; border-radius: 8px; margin-top: 0.4rem;
+      background: linear-gradient(120deg, var(--c-1), var(--c-3));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 700; color: #fff;
+    }
+    .auth-divider { text-align: center; font-size: 0.75rem; color: rgba(148,163,184,0.4); margin: 0.6rem 0; }
+    .auth-toggle { font-size: 0.75rem; color: rgba(148,163,184,0.5); text-align: center; margin-top: 0.8rem; }
+    .auth-toggle span { color: var(--c-1); }
+
+    /* ── Arch cards ── */
+    .arch-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.4rem; margin-top: 1.4rem;
+    }
+    .arch-card { padding: 1.7rem; border-radius: 14px; border: 1px solid rgba(251,146,60,0.2); background: rgba(120,53,15,0.07); }
+    .arch-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.8rem; color: #fdba74; }
+    .arch-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.32rem; }
+    .arch-card li { font-size: 0.87rem; color: var(--ink-soft); padding-left: 1rem; position: relative; }
+    .arch-card li::before { content: '▸'; position: absolute; left: 0; color: var(--c-1); font-size: 0.68rem; top: 0.2em; }
+
+    /* ── Tech stack ── */
+    .stack-label { color: #fdba74; font-weight: 700; margin: 1.2rem 0 0.5rem; font-size: 0.88rem; }
+    .tech-stack { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .tech-tag {
+      padding: 0.38rem 0.9rem; border-radius: 999px;
+      background: rgba(251, 146, 60, 0.1); border: 1px solid rgba(251, 146, 60, 0.28);
+      color: var(--c-1); font-size: 0.81rem; font-weight: 600;
+    }
+
+    /* ── Buttons ── */
+    .cta-section { text-align: center; padding: 4rem 2rem; }
+    .btn {
+      display: inline-block; padding: 0.75rem 2rem; border-radius: 8px;
+      text-decoration: none; font-weight: 600; transition: all 0.3s ease; margin: 0.5rem;
+    }
+    .btn-solid {
+      background: linear-gradient(130deg, var(--c-1), var(--c-2));
+      color: white; box-shadow: 0 8px 22px rgba(249, 115, 22, 0.28);
+    }
+    .btn-solid:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(249,115,22,0.35); }
+
+    /* ── Scroll btn ── */
+    .scroll-up-btn {
+      position: fixed; bottom: 2rem; right: 2rem; width: 50px; height: 50px;
+      border-radius: 50%; background: linear-gradient(130deg, var(--c-1), var(--c-2));
+      border: none; color: white; font-size: 1.5rem; cursor: pointer;
+      display: none; align-items: center; justify-content: center;
+      box-shadow: 0 8px 22px rgba(249,115,22,0.28); transition: all 0.3s ease; z-index: 30;
+    }
+    .scroll-up-btn.is-visible { display: flex; }
+    .scroll-up-btn:hover { transform: translateY(-2px); }
+
+    @media (max-width: 860px) {
+      .screens-grid { grid-template-columns: 1fr; }
+      .flow-cols { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .project-hero h1 { font-size: 2.2rem; }
+      .section h2 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="project-page">
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <header class="top-nav">
+      <a href="/" class="nav-back">← Back</a>
+      <div class="nav-title">BreakDown — Roadside Mechanic Finder</div>
+      <div class="nav-spacer"></div>
+    </header>
+
+    <!-- ── HERO ── -->
+    <section class="project-hero">
+      <h1>BreakDown</h1>
+      <p class="tagline">Stuck on the road? Find a nearby mechanic in seconds.</p>
+      <p style="color:var(--ink-soft); font-size:1.05rem; max-width:68ch; line-height:1.8;">
+        BreakDown is a mobile application that instantly connects drivers who have broken down with
+        qualified mechanics in the same area. Drivers report their breakdown location on a live map,
+        and nearby mechanics receive the request and can accept the job — bringing roadside assistance
+        directly to the driver.
+      </p>
+      <div class="hero-pills">
+        <span class="hero-pill">React Native</span>
+        <span class="hero-pill">Google Maps SDK</span>
+        <span class="hero-pill">🔥 Firebase Real-Time</span>
+        <span class="hero-pill">Auth — Driver &amp; Mechanic</span>
+        <span class="hero-pill">🟢 Node.js Backend</span>
+        <span class="hero-pill">MongoDB</span>
+        <span class="hero-pill urgent">SOS Breakdown Alert</span>
+      </div>
+    </section>
+
+    <!-- ── OVERVIEW ── -->
+    <section class="section">
+      <h2>Project Overview</h2>
+      <p>
+        BreakDown solves a universal frustration — being stranded on the road with no idea who to call
+        or how long help will take. The app is a two-sided platform: <strong>drivers</strong> who need
+        emergency roadside assistance, and <strong>mechanics</strong> who offer their services within
+        a geographic area. Both register with separate account types, and the Google Maps integration
+        ensures everything is location-aware from the first screen.
+      </p>
+      <p>
+        When a driver reports a breakdown, their GPS coordinates are stored in Firebase Realtime Database
+        and pushed as a notification to all available mechanics within a configurable radius. The mechanic
+        can see the driver on the map, accept the request, and navigate directly to them. The driver
+        watches the mechanic's approach in real time on their own map view.
+      </p>
+      <div class="role-flow">
+        <div class="role-card">
+          <h3>Driver</h3>
+          <p>Register your vehicle, report breakdowns with one tap, track the mechanic approaching live on map.</p>
+        </div>
+        <div class="role-card">
+          <h3>Mechanic</h3>
+          <p>Register your specialty and service area, receive nearby breakdown alerts, navigate to jobs and earn ratings.</p>
+        </div>
+        <div class="role-card">
+          <h3>Google Maps</h3>
+          <p>Live pins for breakdowns and mechanics, optimised routing, and geofenced radius for request filtering.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── APP SCREENS ── -->
+    <section class="section">
+      <h2>Application Screens (Mock Screens)</h2>
+      <p>Key screens from both the driver and mechanic flows, showcasing the map-first interface and core interactions.</p>
+      <div class="screens-grid">
+        <div class="screen-item">
+          <img src="./images/breakdown/i1.png" alt="Map — Nearby Mechanics">
+          <p class="screen-label">Live Map View</p>
+          <p class="screen-desc">Driver's home screen showing their location and all available mechanics nearby as pins on the Google Map</p>
+        </div>
+        <div class="screen-item">
+          <img src="./images/breakdown/i2.png" alt="Breakdown Report">
+          <p class="screen-label">Breakdown Report &amp; SOS</p>
+          <p class="screen-desc">One-tap SOS button captures GPS location, vehicle details, and problem type — alert sent to nearby mechanics instantly</p>
+        </div>
+        <div class="screen-item">
+          <img src="./images/breakdown/i3.png" alt="Mechanic Request">
+          <p class="screen-label">Mechanic Request Panel</p>
+          <p class="screen-desc">Mechanic sees incoming breakdown requests with distance, driver name, and job description before accepting</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FEATURES ── -->
+    <section class="section">
+      <h2>Core Features</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>One-Tap Breakdown SOS</h3>
+          <p>A single prominent button on the driver home screen captures the device GPS location and broadcasts the breakdown request to all mechanics within radius. Includes vehicle type selection and optional problem description.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Live Mechanic Map</h3>
+          <p>Google Maps renders real-time pins for every available mechanic in the current area. Distance badges, ratings, and specialty icons display directly on the map. Drivers can tap a pin to view mechanic profile and request directly.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Real-Time Location Tracking</h3>
+          <p>Once a mechanic accepts a job, both parties see each other's live location on the map. Firebase Realtime Database streams location updates, and the driver sees the mechanic's route and estimated arrival time via Google Directions.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Instant Push Notifications</h3>
+          <p>Firebase Cloud Messaging notifies mechanics when a breakdown is reported in their area, and notifies drivers when a mechanic accepts or is en route. Notifications work in the background even when the app is closed.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Dual Registration System</h3>
+          <p>Separate registration flows for drivers (vehicle make, model, year, plate number) and mechanics (service specialties, certifications, operating radius, availability hours). Both verify through OTP-based phone authentication.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Nearby Mechanic Search</h3>
+          <p>Drivers can browse available mechanics before reporting a breakdown — filter by specialty (tyre, electrical, engine, towing), rating, and distance. Google Maps Geofencing limits results to the practical service area.</p>
+        </div>
+        <div class="feature-card">
+          <h3>In-App Communication</h3>
+          <p>Built-in messaging between driver and assigned mechanic once a job is accepted. Drivers can describe additional symptoms, and mechanics can send ETA updates or request photos of the breakdown site.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Rating &amp; Review System</h3>
+          <p>After each job, the driver rates the mechanic on promptness, quality, and professionalism. Ratings aggregate into a visible score on the mechanic's map pin and profile, driving quality and accountability.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Breakdown History</h3>
+          <p>Both drivers and mechanics have a full job history. Drivers can view past breakdowns with timestamps and mechanic details. Mechanics see completed jobs, earnings summary, and rating history through their profile dashboard.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── USER FLOWS ── -->
+    <section class="section">
+      <h2>User Flows</h2>
+      <div class="flow-cols">
+        <div class="flow-col">
+          <h3>Driver Flow — Reporting a Breakdown</h3>
+          <ol class="flow-steps">
+            <li><span class="step-num">1</span>Open app → dashboard shows live map with available mechanics as pins</li>
+            <li><span class="step-num">2</span>Tap the 'SOS Button' → confirm location is accurate or drag pin to exact spot</li>
+            <li><span class="step-num">3</span>Select vehicle and describe the issue (tyre, battery, engine, etc.)</li>
+            <li><span class="step-num">4</span>Request broadcast to all available mechanics within the service radius</li>
+            <li><span class="step-num">5</span>Receive push notification when a mechanic accepts — see them on the map</li>
+            <li><span class="step-num">6</span>Track mechanic live on map with ETA countdown</li>
+            <li><span class="step-num">7</span>Job complete → rate and review the mechanic</li>
+          </ol>
+        </div>
+        <div class="flow-col">
+          <h3>Mechanic Flow — Accepting a Job</h3>
+          <ol class="flow-steps">
+            <li><span class="step-num">1</span>Set status to <strong>Available</strong> → location shared with platform</li>
+            <li><span class="step-num">2</span>Receive push notification for a breakdown request in the area</li>
+            <li><span class="step-num">3</span>View job card — driver location on map, distance, vehicle, issue type</li>
+            <li><span class="step-num">4</span>Tap <strong>Accept Job</strong> → navigation starts via Google Directions</li>
+            <li><span class="step-num">5</span>Driver notified — both parties can message each other in real time</li>
+            <li><span class="step-num">6</span>Mark <strong>Arrived</strong> then <strong>Job Complete</strong> on site</li>
+            <li><span class="step-num">7</span>Earnings and rating updated on mechanic dashboard</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TECH STACK ── -->
+    <section class="section">
+      <h2>Technical Stack</h2>
+      <p>Built with a production-ready mobile-first stack, optimised for real-time location events and emergency responsiveness:</p>
+
+      <p class="stack-label">Mobile Application</p>
+      <div class="tech-stack">
+        <span class="tech-tag">React Native</span>
+        <span class="tech-tag">Redux — State Management</span>
+        <span class="tech-tag">React Native Maps</span>
+        <span class="tech-tag">Native Bridge — iOS &amp; Android</span>
+        <span class="tech-tag">Async Storage</span>
+        <span class="tech-tag">React Navigation</span>
+      </div>
+
+      <p class="stack-label">Location &amp; Maps</p>
+      <div class="tech-stack">
+        <span class="tech-tag">Google Maps SDK</span>
+        <span class="tech-tag">Google Directions API</span>
+        <span class="tech-tag">Google Places API</span>
+        <span class="tech-tag">Geolocation API</span>
+        <span class="tech-tag">Geofencing — Radius Filtering</span>
+      </div>
+
+      <p class="stack-label">Real-Time &amp; Notifications</p>
+      <div class="tech-stack">
+        <span class="tech-tag">Firebase Realtime Database — Live Location</span>
+        <span class="tech-tag">Firebase Cloud Messaging (FCM)</span>
+        <span class="tech-tag">Firebase Authentication — Phone OTP</span>
+      </div>
+
+      <p class="stack-label">Backend &amp; Database</p>
+      <div class="tech-stack">
+        <span class="tech-tag">Node.js &amp; Express — REST API</span>
+        <span class="tech-tag">MongoDB — Primary Database</span>
+        <span class="tech-tag">Mongoose ORM</span>
+        <span class="tech-tag">JWT Authentication</span>
+        <span class="tech-tag">Firebase Admin SDK</span>
+        <span class="tech-tag">Docker</span>
+      </div>
+    </section>
+
+    <!-- ── ARCHITECTURE ── -->
+    <section class="section">
+      <h2>System Architecture</h2>
+      <p>
+        BreakDown is architected around low-latency location events. The critical path — driver sends SOS
+        → mechanics in radius receive alert — must complete in under two seconds regardless of network
+        conditions.
+      </p>
+      <p>
+        <strong>Real-Time Location (Firebase RTDB):</strong> Driver and mechanic GPS coordinates are
+        written directly to Firebase Realtime Database from the mobile client. This bypasses the Node.js
+        server for location updates, minimising latency. The mechanic's app subscribes to a geohash-filtered
+        RTDB path so only relevant breakdowns trigger a listener event.
+      </p>
+      <p>
+        <strong>Request Management (Node.js + MongoDB):</strong> Job lifecycle — creation, acceptance,
+        completion, and rating — is managed through the Node.js REST API. MongoDB stores user profiles,
+        vehicle records, job history, and reviews. Geospatial queries use MongoDB's <code>$near</code>
+        operator with 2dsphere indexes to find mechanics within a driver-specified radius efficiently.
+      </p>
+      <p>
+        <strong>Notification Pipeline (FCM):</strong> When a driver reports a breakdown, the Node.js
+        server queries MongoDB for available mechanics within the radius, collects their FCM tokens, and
+        sends a batch notification via Firebase Admin SDK. The notification contains the job ID, distance,
+        and a deep-link that opens the mechanic app directly on the job detail screen.
+      </p>
+
+      <div class="arch-grid">
+        <div class="arch-card">
+          <h3>Mobile Client</h3>
+          <ul>
+            <li>React Native (both user types)</li>
+            <li>Redux store + selectors</li>
+            <li>Google Maps SDK + Directions</li>
+            <li>Firebase RTDB — live location</li>
+            <li>Firebase Auth — phone OTP</li>
+            <li>FCM — push receiver</li>
+            <li>Native Bridge (background location)</li>
+          </ul>
+        </div>
+        <div class="arch-card">
+          <h3>Application Server</h3>
+          <ul>
+            <li>Node.js + Express REST API</li>
+            <li>JWT role-based auth</li>
+            <li>MongoDB geospatial queries</li>
+            <li>Firebase Admin SDK (FCM + RTDB)</li>
+            <li>Mechanic radius matching</li>
+            <li>Job state machine</li>
+            <li>Docker containerised deploy</li>
+          </ul>
+        </div>
+        <div class="arch-card">
+          <h3>Data Layer</h3>
+          <ul>
+            <li>MongoDB — users, jobs, ratings</li>
+            <li>2dsphere index — geo proximity</li>
+            <li>Firebase RTDB — live positions</li>
+            <li>Firebase Auth — token store</li>
+            <li>FCM — device token registry</li>
+            <li>Async Storage — offline cache</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── UX ── -->
+    <section class="section">
+      <h2>Design Principles</h2>
+      <p>
+        <strong>Emergency-First Interface:</strong> A breakdown is stressful. The driver's home screen
+        has a single oversized SOS button in the centre — impossible to miss, impossible to accidentally
+        tap. The map loads immediately using the cached last-known position while fresh GPS resolves,
+        ensuring mechanics are visible within 1 second of opening.
+      </p>
+      <p>
+        <strong>Map as the Primary Navigation:</strong> Rather than list-based browsing, the Google Map
+        is the main UI surface. Mechanic pins cluster at low zoom and expand with individual cards at
+        street level. Color coding distinguishes available mechanics (blue), en-route mechanics (amber),
+        and offline mechanics (grey).
+      </p>
+      <p>
+        <strong>Offline Resilience:</strong> If the driver loses signal after submitting a breakdown
+        request, Async Storage preserves the active job state locally. When connectivity returns, the
+        app reconciles with the server without requiring the driver to re-submit.
+      </p>
+      <p>
+        <strong>Role Clarity:</strong> The UI language shifts completely between driver and mechanic
+        modes — drivers see "Help is coming" language and passive tracking; mechanics see job cards,
+        accept/decline controls, and navigation prompts. Colour accents (blue for mechanics, amber for
+        active alerts) reinforce role identity throughout.
+      </p>
+    </section>
+
+    <section class="cta-section">
+      <a href="/#projects" class="btn btn-solid">← Back to Projects</a>
+    </section>
+
+    <button class="scroll-up-btn" id="scrollUpBtn" aria-label="Scroll to top">↑</button>
+  </div>
+
+  <script>
+    const scrollProgress = document.getElementById('scrollProgress');
+    const scrollUpBtn    = document.getElementById('scrollUpBtn');
+
+    window.addEventListener('scroll', () => {
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0;
+      scrollProgress.style.width = progress + '%';
+      scrollUpBtn.classList.toggle('is-visible', window.scrollY > 260);
+    });
+
+    scrollUpBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

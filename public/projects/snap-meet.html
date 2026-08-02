@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baby Care - Project Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --c-1: #fb923c;
+      --c-2: #f97316;
+      --c-3: #ea580c;
+      --ink-strong: #f1f5f9;
+      --ink-soft: #cbd5e1;
+      --bg-dark: #0f172a;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+      color: var(--ink-strong);
+      line-height: 1.6;
+    }
+
+    .project-page {
+      position: relative;
+      width: 100%;
+      margin: 0;
+      padding-top: 68px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 20%, rgba(251, 146, 60, 0.18), transparent 20%),
+        linear-gradient(160deg, rgba(9, 17, 32, 0.98), rgba(5, 10, 20, 0.98));
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 60;
+      height: 5px;
+      background: linear-gradient(90deg, var(--c-1), var(--c-2), var(--c-3));
+      transition: width 0.12s linear;
+    }
+
+    .top-nav {
+      position: fixed;
+      top: 5px;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.85rem 2rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-back {
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-back:hover {
+      color: var(--ink-strong);
+      background: rgba(34, 211, 238, 0.9);
+    }
+
+    .nav-title {
+      flex: 1;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .nav-spacer {
+      width: 60px;
+    }
+
+    .project-hero {
+      width: min(1260px, 100%);
+      margin: 0 auto;
+      padding: 4.3rem 2rem;
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .project-hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--c-1), var(--c-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .project-hero .tagline {
+      font-size: 1.2rem;
+      color: var(--ink-soft);
+      margin-bottom: 1.5rem;
+    }
+
+    .section {
+      width: min(1260px, 100%);
+      margin: 0 auto;
+      padding: 3.5rem 2rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .section h2 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: var(--ink-strong);
+    }
+
+    .section p {
+      color: var(--ink-soft);
+      margin-bottom: 1.5rem;
+      line-height: 1.8;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .feature-card {
+      padding: 2rem;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(148, 163, 184, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(251, 146, 60, 0.4);
+      background: rgba(251, 146, 60, 0.1);
+    }
+
+    .feature-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: var(--c-1);
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .tech-tag {
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      background: rgba(251, 146, 60, 0.15);
+      border: 1px solid rgba(251, 146, 60, 0.3);
+      color: var(--c-1);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .metric-item {
+      text-align: center;
+    }
+
+    .metric-value {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--c-1);
+      margin-bottom: 0.5rem;
+    }
+
+    .metric-label {
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+    }
+
+    .cta-section {
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      margin: 0.5rem;
+    }
+
+    .btn-solid {
+      background: linear-gradient(130deg, var(--c-1), var(--c-2));
+      color: white;
+      box-shadow: 0 8px 22px rgba(249, 115, 22, 0.28);
+    }
+
+    .btn-solid:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(249, 115, 22, 0.35);
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: var(--ink-soft);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--c-1);
+      color: var(--c-1);
+      background: rgba(251, 146, 60, 0.1);
+    }
+
+    .scroll-up-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(130deg, var(--c-1), var(--c-2));
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 22px rgba(249, 115, 22, 0.28);
+      transition: all 0.3s ease;
+      z-index: 30;
+    }
+
+    .scroll-up-btn.is-visible {
+      display: flex;
+    }
+
+    .scroll-up-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(249, 115, 22, 0.35);
+    }
+
+    @media (max-width: 768px) {
+      .project-hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .section h2 {
+        font-size: 1.5rem;
+      }
+
+      .metric-value {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="project-page">
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <header class="top-nav">
+      <a href="/" class="nav-back">← Back</a>
+      <div class="nav-title">Baby Care</div>
+      <div class="nav-spacer"></div>
+    </header>
+
+    <section class="project-hero">
+      <h1>Baby Care</h1>
+      <p class="tagline">Smart wearable monitoring system for infant health and safety</p>
+      <p style="color: var(--ink-soft); font-size: 1.1rem; margin-top: 1rem;">Real-time vital monitoring with IoT sensors, live video streaming, and two way communication.</p>
+    <div style="display: inline-block; margin-top: 1rem; padding: 0.5rem 1.2rem; background: rgba(251, 146, 60, 0.15); border: 1px solid rgba(251, 146, 60, 0.4); border-radius: 999px; color: var(--c-1); font-size: 0.9rem; font-weight: 600;margin-top:2.5rem">
+        Currently in Development - Mobile App Side
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Project Overview</h2>
+      <p>Baby Care is an advanced health monitoring system for infants aged 1-18 months, combining IoT wearable sensors with a powerful mobile application. The system continuously monitors critical vital signs including heart rate, blood oxygen saturation (SPO2), and skin temperature, transmitting data securely to a robust Spring Boot backend for analysis and storage.</p>
+      <p>Parents receive real-time health data through a React Native mobile app with HD live video streaming via Meari SDK, two-way audio communication through WebRTC, and live animated health graphs updated via WebSocket. The app uses Redux for state management, Firebase for authentication, and implements cutting-edge React Native architecture with native bridge technology and custom C++ libraries for optimal performance and reliability.</p>
+    </section>
+
+    <section class="section">
+      <h2>Application Interface Overview</h2>
+      <p>The Baby Care mobile application provides a clean, intuitive interface for real-time monitoring and interaction. Below are the key screens showcasing the vital data dashboard, live communication features, and health analytics.</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; margin-top: 2rem;">
+        <div style="text-align: center;">
+          <img src="./images/fast-food/Screenshot 2026-07-29 at 1.23.37 PM.png" style="width: 100%; border-radius: 12px; border: 2px solid rgba(251, 146, 60, 0.2); margin-bottom: 1rem;" alt="HD Video">
+          <p style="font-weight: 600; color: var(--c-1);">HD Video Conferencing</p>
+          <p style="font-size: 0.9rem; color: var(--ink-soft);">Crystal clear video quality with up to 300 participants</p>
+        </div>
+        <div style="text-align: center;">
+          <img src="./images/fast-food/Screenshot 2026-07-29 at 1.24.03 PM.png" style="width: 100%; border-radius: 12px; border: 2px solid rgba(251, 146, 60, 0.2); margin-bottom: 1rem;" alt="Screen Share">
+          <p style="font-weight: 600; color: var(--c-1);">Screen Sharing</p>
+          <p style="font-size: 0.9rem; color: var(--ink-soft);">Share your screen, whiteboard, or applications instantly</p>
+        </div>
+        <div style="text-align: center;">
+          <img src="./images/fast-food/Screenshot 2026-07-29 at 1.24.26 PM.png" style="width: 100%; border-radius: 12px; border: 2px solid rgba(251, 146, 60, 0.2); margin-bottom: 1rem;" alt="Recording">
+          <p style="font-weight: 600; color: var(--c-1);">Meeting Recording</p>
+          <p style="font-size: 0.9rem; color: var(--ink-soft);">Record and transcribe meetings for future reference</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Core Capabilities & Real-Time Monitoring</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>❤️ Live Vital Data Tracing</h3>
+          <p>Real-time monitoring of heart rate, SpO2 levels, and skin temperature with continuous data streaming from IoT wearable sensors to mobile app display.</p>
+        </div>
+        <div class="feature-card">
+          <h3>🚨 Intelligent Threshold Alarming</h3>
+          <p>Automatic alerts trigger when vital signs exceed safe thresholds or fall below normal ranges. Customizable threshold settings with escalating notifications for critical conditions.</p>
+        </div>
+        <div class="feature-card">
+          <h3>😴 Sleep Pattern Tracking</h3>
+          <p>Monitor sleep duration, quality, and patterns using sensor data. Analyze sleep cycles and provide insights for healthy infant sleep development.</p>
+        </div>
+        <div class="feature-card">
+          <h3>🌡️ Room Temperature Monitoring</h3>
+          <p>Track ambient room temperature to ensure optimal comfort environment. Alerts when room temperature deviates from recommended ranges for infant safety.</p>
+        </div>
+        <div class="feature-card">
+          <h3>🎙️ Real-Time Two-Way Communication</h3>
+          <p>WebRTC-enabled bidirectional audio between parent and hub. Hear infant sounds instantly and communicate directly through the hub speakers.</p>
+        </div>
+        <div class="feature-card">
+          <h3>🥗 Nutrition & Feeding Tracking</h3>
+          <p>Log and track feeding schedules, nutrition intake, and dietary patterns. Correlate nutrition data with health metrics for holistic baby health management.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Technical Stack</h2>
+      <p>Built with enterprise-grade technologies for reliability, performance, and real-time communication:</p>
+      <div class="tech-stack">
+        <span class="tech-tag">React Native</span>
+        <span class="tech-tag">WebRTC - Two Way Audio Communication</span>
+        <span class="tech-tag">Firebase</span>
+        <span class="tech-tag">Redux</span>
+        <span class="tech-tag">MySQL</span>
+        <span class="tech-tag">SQLite</span>
+        <span class="tech-tag">Async Storage</span>
+        <span class="tech-tag">Meari SDK - Video Streaming</span>
+        <span class="tech-tag">WebSocket</span>
+        <span class="tech-tag">React Native PJCP - Animation</span>
+        <span class="tech-tag">Native Bridge - iOS & Android Integration</span>
+        <span class="tech-tag">React Native New Arch</span>
+      </div>
+    </section>
+
+    <!-- <section class="section">
+      <h2>Project Metrics</h2>
+      <div class="metrics">
+        <div class="metric-item">
+          <div class="metric-value">25K+</div>
+          <div class="metric-label">Active Users</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">4.9/5</div>
+          <div class="metric-label">App Rating</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">500M+</div>
+          <div class="metric-label">Vital Signs Tracked</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">99.95%</div>
+          <div class="metric-label">Uptime</div>
+        </div>
+      </div>
+    </section> -->
+
+    <section class="section">
+      <h2>Architecture & Intelligent Prediction Engine</h2>
+      <p>Baby Care employs a sophisticated multi-layered architecture optimized for real-time performance and predictive health analytics. The React Native mobile application leverages the new React Native architecture with Fabric renderer and TurboModules for improved performance. Native bridge implementation connects JavaScript with native iOS and Android code, while custom C++ libraries handle computationally intensive tasks including sensor data processing, predictive algorithms, and WebRTC operations.</p>
+      <p><strong>Advanced C++ Prediction Algorithm:</strong> The core intelligence engine is built in C++ for optimal performance and accuracy. This algorithm analyzes real-time vital sign patterns, historical data, sleep cycles, and environmental factors to predict and forecast health trends. It identifies anomalies, predicts potential threshold violations before they occur, and generates actionable insights for parents and caregivers. The algorithm continuously learns from new data, improving its predictions over time.</p>
+      <p>State management is handled through Redux for global app state, combined with Async Storage for persistent preferences and SQLite for local data caching. WebSocket connections maintain live graph updates with minimal latency. The Meari SDK provides optimized video streaming, while WebRTC enables real-time bidirectional audio communication. Spring Boot backend processes sensor data, performs advanced health analytics, and manages MySQL database persistence. Firebase handles user authentication, app distribution, and push notifications securely.</p>
+      <p>The React Native PJCP library creates fluid animations for health metric visualizations, providing parents with an engaging interface for monitoring their infant's vital signs. Native bridge technology ensures seamless integration between React Native and platform-specific features for camera control, audio management, sensor data handling, and execution of predictive algorithms.</p>
+    </section>
+
+    <section class="section">
+      <h2>Target Age Group & Specifications</h2>
+      <p><strong>Designed for infants aged 1-18 months</strong> — the critical developmental period where continuous health monitoring provides maximum value and peace of mind for parents.</p>
+      <p>The wearable sensor is lightweight and non-intrusive, designed specifically for infant comfort and safety. Real-time vital sign monitoring ensures immediate alerts for any concerning changes in heart rate, oxygen saturation, or temperature. The system has been optimized for long battery life and quick charging to minimize disruption to daily routines.</p>
+    </section>
+
+    <section class="section">
+      <h2>User Experience & Design Philosophy</h2>
+      <p><strong>Trust Through Transparency:</strong> Parental peace of mind is the core design principle. The interface distills complex biosensor data and predictive analytics into clear, immediate visual understanding. Parents can assess their infant's health status with a single glance at the vital signs dashboard, with color-coded indicators for normal, caution, and alert states.</p>
+      <p><strong>Accessibility During Crisis:</strong> Alarm conditions demand instant recognition. The design uses urgent visual cues, distinct alert sounds, and prominent threshold notifications to ensure parents never miss critical health changes. Information hierarchy is optimized for quick decision-making during stressful moments.</p>
+      <p><strong>Connection & Presence:</strong> The live video and two-way audio features create tangible presence between parent and child. The interface celebrates this connection with intuitive video controls and clear communication indicators. Real-time animations in health graphs make vital sign data engaging and emotionally resonant, transforming raw sensor readings into meaningful health stories.</p>
+      <p><strong>Predictive Empowerment:</strong> The C++ prediction engine surfaces actionable insights without overwhelming users. Predictive alerts enable proactive parenting—knowing potential issues before they become critical changes the entire dynamic of infant health management.</p>
+    </section>
+
+    <section class="cta-section">
+      <!-- <h2 style="margin-bottom: 2rem;">Build the next generation of health tech?</h2> -->
+      <a href="/" class="btn btn-solid">← Back to home</a>
+      <!-- <a href="/" class="btn btn-ghost">Let's Discuss Your Vision</a> -->
+    </section>
+
+    <button class="scroll-up-btn" id="scrollUpBtn" aria-label="Scroll to top">↑</button>
+  </div>
+
+  <script>
+    const scrollProgress = document.getElementById('scrollProgress');
+    const scrollUpBtn = document.getElementById('scrollUpBtn');
+
+    window.addEventListener('scroll', () => {
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0;
+      scrollProgress.style.width = progress + '%';
+      
+      scrollUpBtn.classList.toggle('is-visible', window.scrollY > 260);
+    });
+
+    scrollUpBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

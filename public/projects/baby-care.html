@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fast Food - Project Portfolio</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --c-1: #fb923c;
+      --c-2: #f97316;
+      --c-3: #ea580c;
+      --ink-strong: #f1f5f9;
+      --ink-soft: #cbd5e1;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+      color: var(--ink-strong);
+      line-height: 1.6;
+    }
+
+    .project-page {
+      position: relative;
+      width: 100%;
+      margin: 0;
+      padding-top: 68px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(251, 146, 60, 0.18), transparent 20%),
+        linear-gradient(160deg, rgba(9, 17, 32, 0.98), rgba(5, 10, 20, 0.98));
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0; left: 0;
+      z-index: 60;
+      height: 5px;
+      background: linear-gradient(90deg, var(--c-1), var(--c-2), var(--c-3));
+      transition: width 0.12s linear;
+    }
+
+    .top-nav {
+      position: fixed;
+      top: 5px; left: 0; right: 0;
+      z-index: 40;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.85rem 2rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-back {
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .nav-back:hover { color: var(--ink-strong); background: rgba(34, 211, 238, 0.9); }
+
+    .nav-title { flex: 1; text-align: center; font-size: 0.88rem; font-weight: 600; color: var(--ink-soft); }
+    .nav-spacer { width: 60px; }
+
+    .project-hero {
+      width: min(1260px, 100%);
+      margin: 0 auto;
+      padding: 4.3rem 2rem;
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .project-hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--c-1), var(--c-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .tagline { font-size: 1.15rem; color: var(--ink-soft); margin-bottom: 1rem; }
+
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+    .hero-pill {
+      display: inline-block;
+      padding: 0.38rem 1rem;
+      background: rgba(251, 146, 60, 0.13);
+      border: 1px solid rgba(251, 146, 60, 0.35);
+      border-radius: 999px;
+      color: var(--c-1);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .section {
+      width: min(1260px, 100%);
+      margin: 0 auto;
+      padding: 3.5rem 2rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .section h2 { font-size: 2rem; margin-bottom: 1.4rem; color: var(--ink-strong); }
+    .section p { color: var(--ink-soft); margin-bottom: 1.4rem; line-height: 1.8; }
+
+    .role-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.3rem;
+      margin-top: 1.5rem;
+    }
+    .role-card {
+      padding: 1.5rem;
+      border-radius: 12px;
+      border: 1px solid rgba(249, 115, 22, 0.25);
+      background: rgba(249, 115, 22, 0.06);
+      text-align: center;
+    }
+    .role-icon { font-size: 2rem; margin-bottom: 0.6rem; }
+    .role-card h3 { font-size: 1rem; font-weight: 700; color: var(--c-1); margin-bottom: 0.4rem; }
+    .role-card p { font-size: 0.85rem; color: var(--ink-soft); margin: 0; }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.4rem;
+      margin-top: 1.4rem;
+    }
+    .feature-card {
+      padding: 1.7rem;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(148, 163, 184, 0.06);
+      transition: all 0.3s ease;
+    }
+    .feature-card:hover { border-color: rgba(251, 146, 60, 0.4); background: rgba(251, 146, 60, 0.08); }
+    .feature-card h3 { font-size: 1.05rem; margin-bottom: 0.7rem; color: var(--c-1); }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.4rem;
+      margin-top: 1.4rem;
+    }
+    .arch-card {
+      padding: 1.7rem;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      background: rgba(14, 116, 144, 0.08);
+    }
+    .arch-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.8rem; color: #67e8f9; }
+    .arch-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.32rem; }
+    .arch-card li { font-size: 0.87rem; color: var(--ink-soft); padding-left: 1rem; position: relative; }
+    .arch-card li::before { content: '▸'; position: absolute; left: 0; color: var(--c-1); font-size: 0.68rem; top: 0.2em; }
+
+    .stack-group-label { color: #67e8f9; font-weight: 700; margin: 1.2rem 0 0.5rem; font-size: 0.9rem; }
+    .tech-stack { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-bottom: 0.4rem; }
+    .tech-tag {
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(251, 146, 60, 0.13);
+      border: 1px solid rgba(251, 146, 60, 0.3);
+      color: var(--c-1);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .cta-section { text-align: center; padding: 4rem 2rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      margin: 0.5rem;
+    }
+    .btn-solid { background: linear-gradient(130deg, var(--c-1), var(--c-2)); color: white; box-shadow: 0 8px 22px rgba(249,115,22,0.28); }
+    .btn-solid:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(249,115,22,0.35); }
+
+    .scroll-up-btn {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(130deg, var(--c-1), var(--c-2));
+      border: none; color: white; font-size: 1.5rem; cursor: pointer;
+      display: none; align-items: center; justify-content: center;
+      box-shadow: 0 8px 22px rgba(249,115,22,0.28);
+      transition: all 0.3s ease; z-index: 30;
+    }
+    .scroll-up-btn.is-visible { display: flex; }
+    .scroll-up-btn:hover { transform: translateY(-2px); }
+
+    @media (max-width: 768px) {
+      .project-hero h1 { font-size: 2.4rem; }
+      .section h2 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="project-page">
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <header class="top-nav">
+      <a href="/" class="nav-back">← Back</a>
+      <div class="nav-title">Fast Food — Food Delivery Platform</div>
+      <div class="nav-spacer"></div>
+    </header>
+
+    <!-- HERO -->
+    <section class="project-hero">
+      <h1>Fast Food</h1>
+      <p class="tagline">Hyperlocal food delivery — order from nearby shops, track your rider in real time</p>
+      <p style="color: var(--ink-soft); font-size: 1.05rem; max-width: 72ch; line-height: 1.8;">
+        A full-stack mobile food delivery platform connecting customers with neighbourhood food shops.
+        Users browse menus, place orders, and follow their rider live on a map — while shop owners
+        manage inventory and riders navigate optimised delivery routes via Google Maps integration.
+      </p>
+      <div class="hero-pills">
+        <span class="hero-pill">React Native</span>
+        <span class="hero-pill">Google Maps SDK</span>
+        <span class="hero-pill">Real-Time WebSocket</span>
+        <span class="hero-pill">Firebase Push Notifications</span>
+        <span class="hero-pill">Spring Boot Backend</span>
+        <span class="hero-pill">MySQL Database</span>
+        <span class="hero-pill">Currently in Development</span>
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="section">
+      <h2>Project Overview</h2>
+      <p>
+        Fast Food is a three-sided marketplace — <strong>customers</strong> who want meals delivered,
+        <strong>shops</strong> that prepare and list food items, and <strong>riders</strong> who pick up
+        and deliver orders. The platform is built as a React Native mobile application with separate
+        role-based flows, backed by a Spring Boot REST API, a MySQL relational database, and Firebase
+        for authentication and real-time push notifications.
+      </p>
+      <p>
+        Real-time communication is the core of the system. WebSocket connections push live order status
+        changes to all three parties simultaneously — from the moment a customer confirms an order to the
+        moment the rider marks it delivered. Rider GPS location is broadcast to customers via Firebase
+        Realtime Database, powering the live tracking map. Google Maps SDK and the Google Directions API
+        handle route calculation, ETA estimates, and proximity-based shop discovery.
+      </p>
+
+      <div class="role-flow">
+        <div class="role-card">
+          <h3>Customer</h3>
+          <p>Browse nearby shops on map, build cart, place orders, track rider live, rate and review.</p>
+        </div>
+        <div class="role-card">
+          <h3>Shop Owner</h3>
+          <p>Manage menu and inventory, accept or reject incoming orders, monitor fulfilment status.</p>
+        </div>
+        <div class="role-card">
+          <h3>Rider</h3>
+          <p>Receive delivery requests, navigate via Google Maps, update order status, share live location.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREENS -->
+    <section class="section">
+      <h2>Application Interface (Mock Screens)</h2>
+      <p>Purpose-built screens for each role. Below are key screens from the customer-facing flow.</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; margin-top: 2rem;">
+        <div style="text-align: center;">
+          <img src="./images/fast-food/img1.png" style="width:100%; border-radius:12px; border:2px solid rgba(251,146,60,0.22); margin-bottom:1rem;" alt="Nearby Shops Map">
+          <p style="font-weight:600; color:var(--c-1);">Nearby Shop Discovery</p>
+          <p style="font-size:0.88rem; color:var(--ink-soft);">Google Maps-powered map with shop pins within the user's delivery radius</p>
+        </div>
+        <div style="text-align: center;">
+          <img src="./images/fast-food/img2.png" style="width:100%; border-radius:12px; border:2px solid rgba(251,146,60,0.22); margin-bottom:1rem;" alt="Live Order Tracking">
+          <p style="font-weight:600; color:var(--c-1);">Live Order Tracking</p>
+          <p style="font-size:0.88rem; color:var(--ink-soft);">Real-time rider location on map via WebSocket with dynamic ETA</p>
+        </div>
+        <div style="text-align: center;">
+          <img src="./images/fast-food/img3.png" style="width:100%; border-radius:12px; border:2px solid rgba(251,146,60,0.22); margin-bottom:1rem;" alt="Order Management">
+          <p style="font-weight:600; color:var(--c-1);">Order Management</p>
+          <p style="font-size:0.88rem; color:var(--ink-soft);">Cart, order history, status timeline, and notification inbox</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section">
+      <h2>Core Features</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>Nearby Shop Discovery</h3>
+          <p>Google Maps SDK renders an interactive map with pins for all active shops within the delivery radius. Users switch between map view and a sorted list ranked by distance, rating, and estimated prep time.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Live Rider Tracking</h3>
+          <p>Once a rider picks up an order, their GPS location updates via Firebase RTDB every few seconds. The customer sees a smoothly animated marker moving along the route with a dynamic ETA from the Google Directions API.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Real-Time Order Status</h3>
+          <p>WebSocket events propagate status changes — Placed → Confirmed → Preparing → Picked Up → Delivered — to all three parties instantly, keeping all UIs in sync without polling.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Push Notifications</h3>
+          <p>Firebase Cloud Messaging delivers targeted notifications for order confirmations, rider assignments, arrival updates, and delivery completion to customers, shops, and riders.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Shop & Menu Management</h3>
+          <p>Shop owners manage their menu catalogue, item pricing, availability flags, and operating hours. Updates reflect immediately for browsing customers with no manual refresh required.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Rider Assignment & Routing</h3>
+          <p>The Spring Boot backend assigns the nearest available rider automatically on order confirmation. The rider app displays the optimised pickup and drop-off route via the Google Directions API.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Cart & Checkout Flow</h3>
+          <p>Multi-item cart with quantity controls, special instructions per item, and delivery address selection backed by Google Places Autocomplete. Clear order summary with itemised pricing before confirmation.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Ratings & Reviews</h3>
+          <p>Post-delivery rating flow for both the shop and the rider. Ratings persist in MySQL and surface on shop cards and rider profiles, feeding into future automatic assignment logic.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Secure Authentication</h3>
+          <p>Firebase Authentication manages sign-up, login, and token refresh. JWT tokens issued by the Spring Boot API secure every endpoint with role-based access control separating customer, shop, and rider permissions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECH STACK -->
+    <section class="section">
+      <h2>Technical Stack</h2>
+      <p>Production-grade technologies across mobile, real-time, location services, backend, and data layers:</p>
+
+      <p class="stack-group-label">Mobile Application</p>
+      <div class="tech-stack">
+        <span class="tech-tag">React Native</span>
+        <span class="tech-tag">Redux — Global State</span>
+        <span class="tech-tag">React Native Maps (Google Maps SDK)</span>
+        <span class="tech-tag">Native Bridge — iOS &amp; Android</span>
+        <span class="tech-tag">React Native New Architecture</span>
+        <span class="tech-tag">Async Storage</span>
+        <span class="tech-tag">SQLite — Local Cache</span>
+      </div>
+
+      <p class="stack-group-label">Location &amp; Maps</p>
+      <div class="tech-stack">
+        <span class="tech-tag">Google Maps SDK</span>
+        <span class="tech-tag">Google Directions API</span>
+        <span class="tech-tag">Google Places Autocomplete</span>
+        <span class="tech-tag">Geolocation API</span>
+        <span class="tech-tag">Geofencing</span>
+      </div>
+
+      <p class="stack-group-label">Real-Time &amp; Notifications</p>
+      <div class="tech-stack">
+        <span class="tech-tag">WebSocket — STOMP Broker</span>
+        <span class="tech-tag">Firebase Realtime Database — Rider Location</span>
+        <span class="tech-tag">Firebase Cloud Messaging (FCM)</span>
+        <span class="tech-tag">Firebase Authentication</span>
+      </div>
+
+      <p class="stack-group-label">Backend &amp; Database</p>
+      <div class="tech-stack">
+        <span class="tech-tag">Spring Boot — REST API</span>
+        <span class="tech-tag">Spring Security — JWT</span>
+        <span class="tech-tag">Spring WebSocket</span>
+        <span class="tech-tag">MySQL — Primary Database</span>
+        <span class="tech-tag">Hibernate ORM</span>
+        <span class="tech-tag">HikariCP Connection Pool</span>
+        <span class="tech-tag">Docker</span>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section class="section">
+      <h2>System Architecture &amp; Server Design</h2>
+      <p>
+        The platform follows a clean three-tier architecture: React Native mobile client, Spring Boot
+        application server, and MySQL relational database — with Firebase as a managed layer for auth,
+        real-time location streaming, and push delivery.
+      </p>
+      <p>
+        <strong>API Layer (Spring Boot):</strong> The REST API manages all business logic — user and shop
+        registration, menu CRUD, order lifecycle transitions, and rider assignment. Spring Security enforces
+        JWT role-based access. All write operations run within Hibernate transactions ensuring data
+        consistency across order creation, inventory updates, and rider availability changes.
+      </p>
+      <p>
+        <strong>Real-Time Layer (Spring WebSocket + STOMP):</strong> An embedded STOMP broker maintains
+        persistent WebSocket connections with all active clients. When an order status changes or a rider
+        location ping arrives, the server pushes events to specific topic channels. Each client subscribes
+        to its own order channel, receiving updates with sub-second latency and no HTTP polling overhead.
+      </p>
+      <p>
+        <strong>Database Design (MySQL):</strong> The schema is normalised across Users, Shops, MenuItems,
+        Orders, OrderItems, Riders, and Reviews. Order state is stored as an enum with indexed timestamps
+        per transition for audit trails. Proximity queries (shops within radius) use MySQL Spatial
+        extension with POINT columns and spatial indexes for efficient geospatial lookups.
+      </p>
+      <p>
+        <strong>Location Pipeline (Firebase RTDB → WebSocket):</strong> The rider app writes GPS coordinates
+        to Firebase Realtime Database every 3 seconds. The Spring Boot server subscribes to these RTDB paths
+        via the Firebase Admin SDK and relays position updates to the customer's WebSocket channel, keeping
+        the map marker animated without direct device-to-device communication.
+      </p>
+
+      <div class="arch-grid">
+        <div class="arch-card">
+          <h3>Mobile Client</h3>
+          <ul>
+            <li>React Native (New Architecture)</li>
+            <li>Redux store + selectors</li>
+            <li>Google Maps SDK + Directions</li>
+            <li>WebSocket STOMP subscriber</li>
+            <li>Firebase SDK (Auth, FCM, RTDB)</li>
+            <li>Native Bridge (location, camera)</li>
+            <li>SQLite — offline order cache</li>
+          </ul>
+        </div>
+        <div class="arch-card">
+          <h3>Application Server</h3>
+          <ul>
+            <li>Spring Boot REST controllers</li>
+            <li>Spring Security + JWT auth</li>
+            <li>WebSocket STOMP broker</li>
+            <li>Rider auto-assignment engine</li>
+            <li>Firebase Admin SDK integration</li>
+            <li>HikariCP connection pool</li>
+            <li>Docker containerised deploy</li>
+          </ul>
+        </div>
+        <div class="arch-card">
+          <h3>Data Layer</h3>
+          <ul>
+            <li>MySQL — orders, menus, users</li>
+            <li>Hibernate ORM + Flyway migrations</li>
+            <li>MySQL Spatial — geo proximity</li>
+            <li>Firebase RTDB — live rider location</li>
+            <li>Firebase Auth — token management</li>
+            <li>FCM — push delivery</li>
+            <li>SQLite — client-side offline cache</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- UX -->
+    <section class="section">
+      <h2>User Experience &amp; Design Principles</h2>
+      <p>
+        <strong>Speed as the Primary Metric:</strong> Food delivery is time-sensitive. Every screen is
+        optimised for minimal taps — shop discovery, menu browsing, and checkout within three interactions.
+        Redux prevents redundant API calls on navigation, keeping the UI responsive even on slower connections.
+      </p>
+      <p>
+        <strong>Trust Through Transparency:</strong> The live tracking map is the emotional centrepiece.
+        Seeing the rider move in real time eliminates anxiety about delivery status. The route line updates
+        dynamically as the rider deviates from the predicted path and the ETA counter reflects Google
+        Directions recalculations live.
+      </p>
+      <p>
+        <strong>Role-Specific Simplicity:</strong> Each user type sees only what is relevant. Riders get
+        a stripped-down interface optimised for one-handed use while moving — large tap targets, clear
+        status buttons, and turn-by-turn navigation integration. Shop owners see a clear order queue with
+        audible alerts for incoming orders.
+      </p>
+      <p>
+        <strong>Offline Resilience:</strong> SQLite caches recent shop data and active order state locally.
+        If connectivity drops mid-delivery, the app degrades gracefully — last known rider position stays
+        on screen and order state is preserved locally until the WebSocket reconnects.
+      </p>
+    </section>
+
+    <section class="cta-section">
+      <a href="/#projects" class="btn btn-solid">← Back to Projects</a>
+    </section>
+
+    <button class="scroll-up-btn" id="scrollUpBtn" aria-label="Scroll to top">↑</button>
+  </div>
+
+  <script>
+    const scrollProgress = document.getElementById('scrollProgress');
+    const scrollUpBtn    = document.getElementById('scrollUpBtn');
+
+    window.addEventListener('scroll', () => {
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0;
+      scrollProgress.style.width = progress + '%';
+      scrollUpBtn.classList.toggle('is-visible', window.scrollY > 260);
+    });
+
+    scrollUpBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sandy Fashion House — Online Fashion Store</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --c-1: #fb923c;
+      --c-2: #f97316;
+      --c-3: #ea580c;
+      --ink-strong: #f1f5f9;
+      --ink-soft: #cbd5e1;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+      color: var(--ink-strong);
+      line-height: 1.6;
+    }
+
+    .project-page {
+      position: relative;
+      width: 100%;
+      margin: 0;
+      padding-top: 68px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(251, 146, 60, 0.18), transparent 20%),
+        linear-gradient(160deg, rgba(9, 17, 32, 0.98), rgba(5, 10, 20, 0.98));
+    }
+
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; z-index: 60; height: 5px;
+      background: linear-gradient(90deg, var(--c-1), var(--c-2), var(--c-3));
+      transition: width 0.12s linear;
+    }
+
+    .top-nav {
+      position: fixed; top: 5px; left: 0; right: 0; z-index: 40;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      padding: 0.85rem 2rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-back {
+      color: var(--ink-soft); text-decoration: none; font-size: 0.88rem; font-weight: 600;
+      padding: 0.45rem 0.8rem; border-radius: 999px; transition: all 0.25s ease;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .nav-back:hover { color: var(--ink-strong); background: rgba(34, 211, 238, 0.9); }
+    .nav-title { flex: 1; text-align: center; font-size: 0.88rem; font-weight: 600; color: var(--ink-soft); }
+    .nav-spacer { width: 60px; }
+
+    /* ── Hero ── */
+    .project-hero {
+      width: min(1260px, 100%); margin: 0 auto; padding: 4.3rem 2rem;
+      min-height: 70vh; display: flex; flex-direction: column; justify-content: center;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .project-hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4rem); margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--c-1), #fdba74);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    .tagline { font-size: 1.15rem; color: var(--ink-soft); margin-bottom: 1rem; }
+
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+    .hero-pill {
+      display: inline-block; padding: 0.38rem 1rem;
+      background: rgba(251, 146, 60, 0.13); border: 1px solid rgba(251, 146, 60, 0.35);
+      border-radius: 999px; color: var(--c-1); font-size: 0.8rem; font-weight: 600;
+    }
+
+    /* ── Sections ── */
+    .section {
+      width: min(1260px, 100%); margin: 0 auto; padding: 3.5rem 2rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .section h2 { font-size: 2rem; margin-bottom: 1.4rem; color: var(--ink-strong); }
+    .section p { color: var(--ink-soft); margin-bottom: 1.4rem; line-height: 1.8; }
+
+    /* ── Category tree ── */
+    .cat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.4rem; margin-top: 1.5rem;
+    }
+
+    .cat-card {
+      padding: 1.6rem; border-radius: 14px;
+      border: 1px solid rgba(251, 146, 60, 0.22);
+      background: rgba(120, 53, 15, 0.1);
+    }
+
+    .cat-card-header {
+      display: flex; align-items: center; gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .cat-icon { font-size: 1.8rem; }
+    .cat-card-header h3 { font-size: 1.05rem; font-weight: 700; color: var(--c-1); }
+
+    .cat-items { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1rem; }
+    .cat-items li { font-size: 0.87rem; color: var(--ink-soft); padding-left: 1rem; position: relative; }
+    .cat-items li::before { content: '▸'; position: absolute; left: 0; color: var(--c-1); font-size: 0.68rem; top: 0.18em; }
+
+    .size-row { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.4rem; }
+    .size-chip {
+      padding: 0.18rem 0.55rem; border-radius: 6px; font-size: 0.72rem; font-weight: 700;
+      background: rgba(251,146,60,0.15); border: 1px solid rgba(251,146,60,0.3); color: var(--c-1);
+    }
+
+    /* ── Feature grid ── */
+    .feature-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.4rem; margin-top: 1.4rem;
+    }
+    .feature-card {
+      padding: 1.7rem; border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(148, 163, 184, 0.05);
+      transition: all 0.3s ease;
+    }
+    .feature-card:hover { border-color: rgba(251, 146, 60, 0.4); background: rgba(251, 146, 60, 0.07); }
+    .feature-card h3 { font-size: 1.05rem; margin-bottom: 0.7rem; color: var(--c-1); }
+
+    /* ── Page flow mockup ── */
+    .page-flow {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.2rem; margin-top: 1.5rem;
+    }
+    .page-mock {
+      border-radius: 12px; overflow: hidden;
+      border: 1px solid rgba(251,146,60,0.2);
+    }
+    .page-mock-bar {
+      height: 32px; background: rgba(251,146,60,0.15);
+      display: flex; align-items: center; padding: 0 0.8rem; gap: 0.35rem;
+    }
+    .page-mock-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(251,146,60,0.5); }
+    .page-mock-body {
+      padding: 1rem; background: rgba(8,16,32,0.6); min-height: 120px;
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .page-mock-title { font-size: 0.78rem; font-weight: 700; color: var(--c-1); }
+    .page-mock-line { height: 6px; border-radius: 3px; background: rgba(148,163,184,0.15); }
+    .page-mock-line.w60 { width: 60%; }
+    .page-mock-line.w80 { width: 80%; }
+    .page-mock-line.w40 { width: 40%; }
+    .page-mock-btn {
+      margin-top: auto; height: 24px; border-radius: 6px;
+      background: rgba(251,146,60,0.25); display: flex; align-items: center;
+      justify-content: center; font-size: 0.7rem; font-weight: 700; color: var(--c-1);
+    }
+
+    /* ── Arch cards ── */
+    .arch-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.4rem; margin-top: 1.4rem;
+    }
+    .arch-card {
+      padding: 1.7rem; border-radius: 14px;
+      border: 1px solid rgba(251,146,60,0.2); background: rgba(120,53,15,0.07);
+    }
+    .arch-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.8rem; color: #fdba74; }
+    .arch-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.32rem; }
+    .arch-card li { font-size: 0.87rem; color: var(--ink-soft); padding-left: 1rem; position: relative; }
+    .arch-card li::before { content: '▸'; position: absolute; left: 0; color: var(--c-1); font-size: 0.68rem; top: 0.2em; }
+
+    /* ── Tech stack ── */
+    .stack-label { color: #fdba74; font-weight: 700; margin: 1.2rem 0 0.5rem; font-size: 0.88rem; }
+    .tech-stack { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .tech-tag {
+      padding: 0.38rem 0.9rem; border-radius: 999px;
+      background: rgba(251, 146, 60, 0.13); border: 1px solid rgba(251, 146, 60, 0.3);
+      color: var(--c-1); font-size: 0.81rem; font-weight: 600;
+    }
+
+    /* ── CTA & scroll ── */
+    .cta-section { text-align: center; padding: 4rem 2rem; }
+    .btn {
+      display: inline-block; padding: 0.75rem 2rem; border-radius: 8px;
+      text-decoration: none; font-weight: 600; transition: all 0.3s ease; margin: 0.5rem;
+    }
+    .btn-solid {
+      background: linear-gradient(130deg, var(--c-1), var(--c-2));
+      color: white; box-shadow: 0 8px 22px rgba(249, 115, 22, 0.28);
+    }
+    .btn-solid:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(249,115,22,0.35); }
+
+    .scroll-up-btn {
+      position: fixed; bottom: 2rem; right: 2rem; width: 50px; height: 50px;
+      border-radius: 50%; background: linear-gradient(130deg, var(--c-1), var(--c-2));
+      border: none; color: white; font-size: 1.5rem; cursor: pointer;
+      display: none; align-items: center; justify-content: center;
+      box-shadow: 0 8px 22px rgba(249,115,22,0.28); transition: all 0.3s ease; z-index: 30;
+    }
+    .scroll-up-btn.is-visible { display: flex; }
+    .scroll-up-btn:hover { transform: translateY(-2px); }
+
+    @media (max-width: 768px) {
+      .project-hero h1 { font-size: 2.4rem; }
+      .section h2 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="project-page">
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <header class="top-nav">
+      <a href="/" class="nav-back">← Back</a>
+      <div class="nav-title">Sandy Fashion House — Online Store</div>
+      <div class="nav-spacer"></div>
+    </header>
+
+    <!-- ── HERO ── -->
+    <section class="project-hero">
+      <h1>Sandy Fashion House</h1>
+      <p class="tagline">A full-stack e-commerce website for a clothing retail store — browse, filter, and shop by gender, age group, and size.</p>
+      <p style="color:var(--ink-soft); font-size:1.05rem; max-width:70ch; line-height:1.8;">
+        Sandy Fashion House is a complete online retail platform built for a clothing shop. Customers
+        can register, browse a categorised product catalogue filtered by gender, children, and clothing
+        size, add items to their cart, and complete purchases. A built-in admin panel lets the shop
+        owner manage inventory, add new products, update categories, and track orders.
+      </p>
+      <div class="hero-pills">
+        <span class="hero-pill">React — Frontend</span>
+        <span class="hero-pill">Java Servlet — Backend</span>
+        <span class="hero-pill">MySQL — Database</span>
+        <span class="hero-pill">Hibernate ORM</span>
+        <span class="hero-pill">Men · Women · Children</span>
+        <span class="hero-pill">Size Filtering</span>
+        <span class="hero-pill">Admin Panel</span>
+      </div>
+    </section>
+
+    <!-- ── OVERVIEW ── -->
+    <section class="section">
+      <h2>Project Overview</h2>
+      <p>
+        Sandy Fashion House is a fully functional e-commerce web application built as part of a real-world
+        project to bring a physical clothing shop online. The platform enables customers to browse the full
+        product catalogue, filter by category and size, manage a shopping cart, and register or log in to
+        complete purchases. The website is accessible on desktop browsers.
+      </p>
+      <p>
+        The frontend is built with React, delivering a dynamic single-page shopping experience with
+        client-side routing and interactive UI. The backend is powered by Java Servlets, handling HTTP
+        requests, business logic, session management, and user authentication. Hibernate ORM abstracts
+        the MySQL database layer, and a dedicated admin panel gives the store owner full control over
+        the product catalogue without needing to touch the database directly.
+      </p>
+    </section>
+
+    <!-- ── CATALOGUE STRUCTURE ── -->
+    <section class="section">
+      <h2>Product Catalogue Structure</h2>
+      <p>
+        The catalogue is organised into three top-level gender divisions — <strong>Men's</strong>,
+        <strong>Women's</strong>, and <strong>Children's</strong> — each with sub-categories of clothing
+        types and a size matrix appropriate to the division.
+      </p>
+      <div class="cat-grid">
+        <div class="cat-card">
+          <div class="cat-card-header">
+            <span class="cat-icon">👔</span>
+            <h3>Men's</h3>
+          </div>
+          <ul class="cat-items">
+            <li>T-Shirts &amp; Polo Shirts</li>
+            <li>Casual &amp; Formal Shirts</li>
+            <li>Trousers &amp; Chinos</li>
+            <li>Jeans</li>
+            <li>Shorts</li>
+            <li>Jackets &amp; Hoodies</li>
+          </ul>
+          <p style="font-size:0.75rem;color:rgba(148,163,184,0.6);margin-bottom:0.4rem;">Sizes</p>
+          <div class="size-row">
+            <span class="size-chip">XS</span><span class="size-chip">S</span>
+            <span class="size-chip">M</span><span class="size-chip">L</span>
+            <span class="size-chip">XL</span><span class="size-chip">XXL</span>
+            <span class="size-chip">3XL</span>
+          </div>
+        </div>
+
+        <div class="cat-card">
+          <div class="cat-card-header">
+            <span class="cat-icon">👗</span>
+            <h3>Women's</h3>
+          </div>
+          <ul class="cat-items">
+            <li>Tops &amp; Blouses</li>
+            <li>Dresses &amp; Frocks</li>
+            <li>Sarees &amp; Traditional</li>
+            <li>Jeans &amp; Leggings</li>
+            <li>Skirts</li>
+            <li>Jackets &amp; Cardigans</li>
+          </ul>
+          <p style="font-size:0.75rem;color:rgba(148,163,184,0.6);margin-bottom:0.4rem;">Sizes</p>
+          <div class="size-row">
+            <span class="size-chip">XS</span><span class="size-chip">S</span>
+            <span class="size-chip">M</span><span class="size-chip">L</span>
+            <span class="size-chip">XL</span><span class="size-chip">XXL</span>
+          </div>
+        </div>
+
+        <div class="cat-card">
+          <div class="cat-card-header">
+            <span class="cat-icon">👦</span>
+            <h3>Boys</h3>
+          </div>
+          <ul class="cat-items">
+            <li>T-Shirts &amp; Shirts</li>
+            <li>Shorts &amp; Trousers</li>
+            <li>School Uniforms</li>
+            <li>Jeans</li>
+            <li>Hoodies &amp; Sweaters</li>
+          </ul>
+          <p style="font-size:0.75rem;color:rgba(148,163,184,0.6);margin-bottom:0.4rem;">Age Groups</p>
+          <div class="size-row">
+            <span class="size-chip">2–4y</span><span class="size-chip">4–6y</span>
+            <span class="size-chip">6–8y</span><span class="size-chip">8–12y</span>
+            <span class="size-chip">12–16y</span>
+          </div>
+        </div>
+
+        <div class="cat-card">
+          <div class="cat-card-header">
+            <span class="cat-icon">👧</span>
+            <h3>Girls</h3>
+          </div>
+          <ul class="cat-items">
+            <li>Frocks &amp; Dresses</li>
+            <li>Tops &amp; Blouses</li>
+            <li>Leggings &amp; Trousers</li>
+            <li>School Uniforms</li>
+            <li>Skirts &amp; Skorts</li>
+          </ul>
+          <p style="font-size:0.75rem;color:rgba(148,163,184,0.6);margin-bottom:0.4rem;">Age Groups</p>
+          <div class="size-row">
+            <span class="size-chip">2–4y</span><span class="size-chip">4–6y</span>
+            <span class="size-chip">6–8y</span><span class="size-chip">8–12y</span>
+            <span class="size-chip">12–16y</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PAGE FLOW ── -->
+    <section class="section">
+      <h2>Website Pages</h2>
+      <p>The site is structured as a React SPA with client-side routing across these core pages:</p>
+      <div class="page-flow">
+        <div class="page-mock">
+          <div class="page-mock-bar"><div class="page-mock-dot"></div><div class="page-mock-dot"></div><div class="page-mock-dot"></div></div>
+          <div class="page-mock-body">
+            <p class="page-mock-title">🏠 Home</p>
+            <div class="page-mock-line w80"></div>
+            <div class="page-mock-line w60"></div>
+            <div class="page-mock-line w80"></div>
+            <div class="page-mock-btn">Shop Now</div>
+          </div>
+        </div>
+        <div class="page-mock">
+          <div class="page-mock-bar"><div class="page-mock-dot"></div><div class="page-mock-dot"></div><div class="page-mock-dot"></div></div>
+          <div class="page-mock-body">
+            <p class="page-mock-title">👗 Catalogue</p>
+            <div class="page-mock-line w60"></div>
+            <div class="page-mock-line w80"></div>
+            <div class="page-mock-line w40"></div>
+            <div class="page-mock-btn">Filter &amp; Browse</div>
+          </div>
+        </div>
+        <div class="page-mock">
+          <div class="page-mock-bar"><div class="page-mock-dot"></div><div class="page-mock-dot"></div><div class="page-mock-dot"></div></div>
+          <div class="page-mock-body">
+            <p class="page-mock-title">👕 Product Detail</p>
+            <div class="page-mock-line w80"></div>
+            <div class="page-mock-line w60"></div>
+            <div class="page-mock-line w40"></div>
+            <div class="page-mock-btn">Add to Cart</div>
+          </div>
+        </div>
+        <div class="page-mock">
+          <div class="page-mock-bar"><div class="page-mock-dot"></div><div class="page-mock-dot"></div><div class="page-mock-dot"></div></div>
+          <div class="page-mock-body">
+            <p class="page-mock-title">🛒 Cart</p>
+            <div class="page-mock-line w80"></div>
+            <div class="page-mock-line w60"></div>
+            <div class="page-mock-line w40"></div>
+            <div class="page-mock-btn">Checkout</div>
+          </div>
+        </div>
+        <div class="page-mock">
+          <div class="page-mock-bar"><div class="page-mock-dot"></div><div class="page-mock-dot"></div><div class="page-mock-dot"></div></div>
+          <div class="page-mock-body">
+            <p class="page-mock-title">🔐 Login / Register</p>
+            <div class="page-mock-line w60"></div>
+            <div class="page-mock-line w80"></div>
+            <div class="page-mock-line w40"></div>
+            <div class="page-mock-btn">Sign In</div>
+          </div>
+        </div>
+        <div class="page-mock">
+          <div class="page-mock-bar"><div class="page-mock-dot"></div><div class="page-mock-dot"></div><div class="page-mock-dot"></div></div>
+          <div class="page-mock-body">
+            <p class="page-mock-title">🛠 Admin Panel</p>
+            <div class="page-mock-line w80"></div>
+            <div class="page-mock-line w40"></div>
+            <div class="page-mock-line w60"></div>
+            <div class="page-mock-btn">Manage Products</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FEATURES ── -->
+    <section class="section">
+      <h2>Core Features</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>🏷️ Category Browsing</h3>
+          <p>Top-level navigation splits the catalogue by Men's, Women's, Boys, and Girls. Each section loads only the relevant products and applies the correct size filter set — age groups for children, standard garment sizes for adults.</p>
+        </div>
+        <div class="feature-card">
+          <h3>📐 Size Filtering</h3>
+          <p>Products display available sizes as selectable chips. Customers pick a size before adding to cart, and the filter panel on the catalogue page allows browsing by a specific size across an entire gender category.</p>
+        </div>
+        <div class="feature-card">
+          <h3>🔍 Product Search</h3>
+          <p>Full-text search across product names and descriptions with dynamic results as you type. Results respect the active category context so searching within Men's only returns men's clothing.</p>
+        </div>
+        <div class="feature-card">
+          <h3>🛒 Shopping Cart</h3>
+          <p>Persistent cart stored in the session. Customers can adjust quantities, remove items, and see a running total. Cart state is preserved across page navigation within the same browser session.</p>
+        </div>
+        <div class="feature-card">
+          <h3>🔐 User Registration &amp; Login</h3>
+          <p>Customers register with name, email, and password. Passwords are hashed before storage in MySQL. Session-based authentication through Java Servlet session management keeps users logged in across pages.</p>
+        </div>
+        <div class="feature-card">
+          <h3>📦 Order Management</h3>
+          <p>Completed orders are persisted in MySQL with a full breakdown of items, sizes, quantities, and order date. Customers can view their order history from their account page.</p>
+        </div>
+        <div class="feature-card">
+          <h3>🛠 Admin Product Panel</h3>
+          <p>A password-protected admin panel enables the store owner to add new products with images, name, price, category, and available sizes. Existing products can be edited or removed. Inventory updates reflect on the site immediately.</p>
+        </div>
+        <div class="feature-card">
+          <h3>🖼️ Product Images</h3>
+          <p>Each product supports an uploaded image stored on the server. The catalogue and product detail pages display images with a consistent aspect ratio. The admin panel includes an image upload form with preview.</p>
+        </div>
+        <div class="feature-card">
+          <h3>📱 Responsive Layout</h3>
+          <p>The React frontend uses a responsive CSS grid so the catalogue and product cards reflow across desktop, tablet, and mobile viewports. Navigation collapses to a hamburger menu on smaller screens.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TECH STACK ── -->
+    <section class="section">
+      <h2>Technical Stack</h2>
+
+      <p class="stack-label">⚛️ Frontend</p>
+      <div class="tech-stack">
+        <span class="tech-tag">React — SPA Framework</span>
+        <span class="tech-tag">React Router — Client-Side Routing</span>
+        <span class="tech-tag">JavaScript (ES6+)</span>
+        <span class="tech-tag">HTML5 &amp; CSS3</span>
+        <span class="tech-tag">Fetch API — HTTP Calls</span>
+      </div>
+
+      <p class="stack-label">☕ Backend</p>
+      <div class="tech-stack">
+        <span class="tech-tag">Java Servlet API</span>
+        <span class="tech-tag">Java EE — Session Management</span>
+        <span class="tech-tag">Hibernate ORM</span>
+        <span class="tech-tag">Apache Tomcat — App Server</span>
+        <span class="tech-tag">JSTL &amp; JSP (Admin Views)</span>
+      </div>
+
+      <p class="stack-label">🗄️ Database</p>
+      <div class="tech-stack">
+        <span class="tech-tag">MySQL — Primary Database</span>
+        <span class="tech-tag">Hibernate — ORM Mapping</span>
+        <span class="tech-tag">HQL — Hibernate Query Language</span>
+        <span class="tech-tag">MySQL Connector/J</span>
+      </div>
+    </section>
+
+    <!-- ── ARCHITECTURE ── -->
+    <section class="section">
+      <h2>System Architecture</h2>
+      <p>
+        The application follows a classic three-tier web architecture: React SPA client, Java Servlet
+        middle tier, and MySQL relational database. The React frontend communicates with the Servlet
+        layer via JSON REST-style endpoints. Session state is managed server-side through the Java EE
+        HttpSession API.
+      </p>
+      <p>
+        <strong>Frontend (React):</strong> Client-side routing via React Router renders different page
+        components without full-page reloads. The catalogue page fetches products by category and size
+        filters through async calls to Servlet endpoints. Cart state is managed in React component state
+        and persisted to the server session on each update.
+      </p>
+      <p>
+        <strong>Backend (Java Servlet):</strong> Each feature area — products, cart, orders, auth, admin
+        — maps to a dedicated Servlet. Servlets handle request parsing, input validation, delegate to
+        a service layer, and return JSON responses. The admin panel uses JSP views for the server-rendered
+        management UI. All database interactions go through Hibernate session objects.
+      </p>
+      <p>
+        <strong>Database (MySQL + Hibernate):</strong> The schema models the core entities — Users,
+        Products, Categories, Sizes, CartItems, Orders, and OrderItems. Products have a many-to-many
+        relationship with Sizes through a join table. Hibernate HBM mappings or annotations define entity
+        relationships, and HQL queries handle filtered catalogue lookups by category and size.
+      </p>
+
+      <div class="arch-grid">
+        <div class="arch-card">
+          <h3>⚛️ React Client</h3>
+          <ul>
+            <li>React Router SPA navigation</li>
+            <li>Category + size filter state</li>
+            <li>Cart component with session sync</li>
+            <li>Fetch API → Servlet JSON endpoints</li>
+            <li>Responsive CSS Grid layout</li>
+            <li>Login / Registration forms</li>
+          </ul>
+        </div>
+        <div class="arch-card">
+          <h3>☕ Java Servlet Layer</h3>
+          <ul>
+            <li>ProductServlet — catalogue &amp; search</li>
+            <li>AuthServlet — login / register</li>
+            <li>CartServlet — session cart ops</li>
+            <li>OrderServlet — checkout &amp; history</li>
+            <li>AdminServlet — inventory CRUD</li>
+            <li>Hibernate SessionFactory</li>
+          </ul>
+        </div>
+        <div class="arch-card">
+          <h3>🗄️ MySQL Schema</h3>
+          <ul>
+            <li>users — id, name, email, password hash</li>
+            <li>categories — id, name, parent_gender</li>
+            <li>products — id, name, price, category_id</li>
+            <li>product_sizes — product_id, size_label</li>
+            <li>cart_items — session_id, product, size, qty</li>
+            <li>orders + order_items</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── UX ── -->
+    <section class="section">
+      <h2>Design &amp; User Experience</h2>
+      <p>
+        <strong>Category-First Navigation:</strong> The top navigation bar immediately surfaces the four
+        main sections — Men's, Women's, Boys, Girls — so customers reach their relevant products in one
+        click. The active category is highlighted and its sub-categories are shown in a dropdown.
+      </p>
+      <p>
+        <strong>Size-Aware Product Cards:</strong> Each product card shows available sizes as small
+        colour-coded chips. Out-of-stock sizes are greyed and non-interactive. Selecting a size
+        directly on the card allows customers to add to cart without visiting the full product detail
+        page, reducing friction for repeat shoppers.
+      </p>
+      <p>
+        <strong>Admin Simplicity:</strong> The admin panel is designed for non-technical users — the
+        shop owner. Adding a product requires filling a straightforward form: name, price, gender
+        category, clothing type, available sizes (checkboxes), and image upload. The product list shows
+        a thumbnail, current stock status, and quick-edit/delete actions in a clean table layout.
+      </p>
+      <p>
+        <strong>Persistent Cart Feedback:</strong> A cart icon in the header shows a badge with the
+        current item count, updated instantly on every add or remove. A slide-out mini-cart panel lets
+        customers review items and adjust quantities without navigating away from the catalogue.
+      </p>
+    </section>
+
+    <section class="cta-section">
+      <a href="/#projects" class="btn btn-solid">← Back to Projects</a>
+    </section>
+
+    <button class="scroll-up-btn" id="scrollUpBtn" aria-label="Scroll to top">↑</button>
+  </div>
+
+  <script>
+    const scrollProgress = document.getElementById('scrollProgress');
+    const scrollUpBtn    = document.getElementById('scrollUpBtn');
+
+    window.addEventListener('scroll', () => {
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0;
+      scrollProgress.style.width = progress + '%';
+      scrollUpBtn.classList.toggle('is-visible', window.scrollY > 260);
+    });
+
+    scrollUpBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --c-1: #fb923c;
+      --c-2: #f97316;
+      --c-3: #ea580c;
+      --ink-strong: #f1f5f9;
+      --ink-soft: #cbd5e1;
+      --bg-dark: #0f172a;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+      color: var(--ink-strong);
+      line-height: 1.6;
+    }
+
+    .project-page {
+      position: relative;
+      width: 100%;
+      margin: 0;
+      padding-top: 68px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 20%, rgba(251, 146, 60, 0.18), transparent 20%),
+        linear-gradient(160deg, rgba(9, 17, 32, 0.98), rgba(5, 10, 20, 0.98));
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 60;
+      height: 5px;
+      background: linear-gradient(90deg, var(--c-1), var(--c-2), var(--c-3));
+      transition: width 0.12s linear;
+    }
+
+    .top-nav {
+      position: fixed;
+      top: 5px;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.85rem 2rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-back {
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-back:hover {
+      color: var(--ink-strong);
+      background: rgba(34, 211, 238, 0.9);
+    }
+
+    .nav-title {
+      flex: 1;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .nav-spacer {
+      width: 60px;
+    }
+
+    .project-hero {
+      width: min(1260px, 100%);
+      margin: 0 auto;
+      padding: 4.3rem 2rem;
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .project-hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--c-1), var(--c-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .project-hero .tagline {
+      font-size: 1.2rem;
+      color: var(--ink-soft);
+      margin-bottom: 1.5rem;
+    }
+
+    .section {
+      width: min(1260px, 100%);
+      margin: 0 auto;
+      padding: 3.5rem 2rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .section h2 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: var(--ink-strong);
+    }
+
+    .section p {
+      color: var(--ink-soft);
+      margin-bottom: 1.5rem;
+      line-height: 1.8;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .feature-card {
+      padding: 2rem;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(148, 163, 184, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(251, 146, 60, 0.4);
+      background: rgba(251, 146, 60, 0.1);
+    }
+
+    .feature-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: var(--c-1);
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .tech-tag {
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      background: rgba(251, 146, 60, 0.15);
+      border: 1px solid rgba(251, 146, 60, 0.3);
+      color: var(--c-1);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .metric-item {
+      text-align: center;
+    }
+
+    .metric-value {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--c-1);
+      margin-bottom: 0.5rem;
+    }
+
+    .metric-label {
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+    }
+
+    .cta-section {
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      margin: 0.5rem;
+    }
+
+    .btn-solid {
+      background: linear-gradient(130deg, var(--c-1), var(--c-2));
+      color: white;
+      box-shadow: 0 8px 22px rgba(249, 115, 22, 0.28);
+    }
+
+    .btn-solid:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(249, 115, 22, 0.35);
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: var(--ink-soft);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--c-1);
+      color: var(--c-1);
+      background: rgba(251, 146, 60, 0.1);
+    }
+
+    .scroll-up-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(130deg, var(--c-1), var(--c-2));
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 22px rgba(249, 115, 22, 0.28);
+      transition: all 0.3s ease;
+      z-index: 30;
+    }
+
+    .scroll-up-btn.is-visible {
+      display: flex;
+    }
+
+    .scroll-up-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(249, 115, 22, 0.35);
+    }
+
+    @media (max-width: 768px) {
+      .project-hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .section h2 {
+        font-size: 1.5rem;
+      }
+
+      .metric-value {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+</html>
